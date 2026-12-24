@@ -1,0 +1,9 @@
+// Cloudflare Workers 靜態資產部署設定：把 build 出來的 dist/ 當成網站內容
+{
+  "name": "chouna-app",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

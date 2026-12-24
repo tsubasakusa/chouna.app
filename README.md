@@ -49,4 +49,5 @@ npx astro check  # 型別檢查
 
 ## 部署
 
-純靜態站，任何靜態主機都可以。build 指令 `npm run build`，輸出目錄 `dist`，Node 版本 22.23.4 以上。
+部署在 Cloudflare Workers（靜態資產），連結 GitHub repo 後每次 push 到 `main` 會自動部署。
+Build command `npm run build`，Deploy command `npx wrangler deploy`；設定在 `wrangler.jsonc`（把 `dist/` 當成網站內容）。Node 版本需 22.23.4 以上。
