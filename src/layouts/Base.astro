@@ -7,9 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** 文章與消息內頁要給發布時間，會標成 article */
+  publishedAt?: Date;
+  /** 結構化資料（schema.org），給搜尋引擎看 */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description = site.tagline, image } = Astro.props;
+const { title, description = site.tagline, image = '/og/default.png', publishedAt, jsonLd } = Astro.props;
+const imageUrl = new URL(image, Astro.site);
 const pageTitle = title ? `${title}｜${site.title}` : `${site.title}｜${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -34,10 +39,12 @@ const nav = [
     <meta property="og:title" content={title ?? site.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={publishedAt ? 'article' : 'website'} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
     <meta property="og:locale" content="zh_TW" />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />

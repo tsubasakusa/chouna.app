@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Entry from '../../layouts/Entry.astro';
-import { getLives, getNews } from '../../lib/content';
+import { excerptOf, getLives, getNews, shareImageOf } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getNews()).map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -9,17 +9,19 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
-const { title, description, date, cover, draft } = item.data;
+const { title, date, cover, draft } = item.data;
 const life = (await getLives()).find((entry) => entry.id === item.data.life);
 ---
 
 <Entry
   seed={`news/${item.id}`}
+  schemaType="Article"
   title={title}
-  description={description}
+  description={excerptOf(item)}
   date={date}
   cover={cover}
-  labels={life ? [life.data.name] : []}
+  shareImage={shareImageOf(item)}
+  labels={life ? [{ text: life.data.name }] : []}
   draft={draft}
   back={{ href: '/news/', label: '回消息列表' }}
 >

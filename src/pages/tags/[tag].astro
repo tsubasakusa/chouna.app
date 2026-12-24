@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryGrid from '../../components/EntryGrid.astro';
+import TagList from '../../components/TagList.astro';
+import { getPosts, getTags } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getTags()).map(({ tag }) => ({ params: { tag } }));
+}
+
+const { tag } = Astro.params;
+const posts = (await getPosts()).filter((post) => post.data.tags.includes(tag));
+---
+
+<Base title={`#${tag}`} description={`標籤「${tag}」的所有文章。`}>
+  <h1 class="page-title">#{tag}</h1>
+  <p class="page-lead">共 {posts.length} 篇文章。</p>
+  <TagList current={tag} />
+  <EntryGrid entries={posts} emptyText="這個標籤還沒有文章。" />
+  <a class="back" href="/posts/">← 回文章列表</a>
+</Base>

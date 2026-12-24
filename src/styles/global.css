@@ -514,28 +514,6 @@ a.life-card:hover {
   --sky: color-mix(in srgb, var(--fire) 18%, var(--surface));
 }
 
-.dc-sky {
-  fill: var(--sky);
-}
-.dc-sun {
-  fill: var(--sun);
-  opacity: 0.85;
-}
-.dc-stars {
-  fill: var(--star);
-}
-.dc-hill-far {
-  fill: var(--leaf-light);
-  opacity: 0.45;
-}
-.dc-pines {
-  fill: var(--accent);
-  opacity: 0.4;
-}
-.dc-hill {
-  fill: var(--leaf);
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -678,4 +656,38 @@ a.life-card:hover {
 .back {
   display: inline-block;
   margin-top: 3rem;
+}
+
+/* ---------- tags ---------- */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+}
+
+.tag-list a {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.tag-list a::before {
+  content: '#';
+}
+
+.tag-list a:hover,
+.tag-list a[aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+a.tag:hover {
+  color: var(--accent);
 }

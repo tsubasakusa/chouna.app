@@ -47,6 +47,13 @@ npx astro check  # 型別檢查
 
 配色與意象來自自然：土地、樹、風、水、火，深色模式是夜裡的森林與星空。色票集中在 `src/styles/global.css` 最上面。
 
+## SEO
+
+- 每頁都有標題、描述、canonical 與 Open Graph 標籤；文章與消息內頁另有結構化資料（JSON-LD）。沒填摘要時，描述會自動取內文開頭。
+- 分享預覽圖：有上傳首圖就用首圖，否則 build 時把預設的小動物圖轉成 PNG（`src/pages/og/`）。
+- 文章的標籤各有一頁：`/tags/<標籤>/`。
+- `sitemap-index.xml`、`robots.txt`、`rss.xml` 自動產生。
+
 ## 部署
 
 部署在 Cloudflare Workers（靜態資產），連結 GitHub repo 後每次 push 到 `main` 會自動部署。

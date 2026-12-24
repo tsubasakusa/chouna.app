@@ -9,9 +9,18 @@ import { getLives, getNews, getPosts } from '../lib/content';
 const lives = await getLives();
 const posts = (await getPosts()).slice(0, 3);
 const news = (await getNews()).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.title,
+  description: site.tagline,
+  url: Astro.site,
+  inLanguage: 'zh-Hant-TW',
+};
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="hero">
     <Grove />
     <h1 class="hero-tagline">{site.tagline}</h1>
