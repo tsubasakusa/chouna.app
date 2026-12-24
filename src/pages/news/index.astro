@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryGrid from '../../components/EntryGrid.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+---
+
+<Base title="消息" description="每個生命的成長紀錄與公告。">
+  <h1 class="page-title">消息</h1>
+  <p class="page-lead">每個生命的成長紀錄與公告。</p>
+  <EntryGrid entries={news} emptyText="還沒有消息。" />
+</Base>

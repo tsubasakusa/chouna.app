@@ -1,0 +1,97 @@
+# Sveltia CMS 設定：後台寫的內容會直接 commit 到 GitHub repo
+backend:
+  name: github
+  repo: OWNER/chouna-app # TODO: 改成你的 GitHub「帳號/repo 名稱」
+  branch: main
+
+site_url: https://chouna.app
+locale: zh-TW
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: src/content/posts
+    create: true
+    slug: '{{fields.slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: 標題 }
+      - { name: slug, label: 網址代稱, hint: '英文小寫與連字號，例如 my-first-post，會成為 /posts/my-first-post/', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用英文小寫、數字與連字號'] }
+      - { name: description, label: 摘要, hint: '顯示在列表卡片上；不填會自動取內文開頭', widget: text, required: false }
+      - { name: date, label: 日期, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: tags, label: 標籤, widget: list, required: false }
+      - { name: cover, label: 首圖, hint: '不放的話會自動配一張森林小動物的預設圖', widget: image, required: false }
+      - { name: draft, label: 草稿（不公開）, widget: boolean, default: false }
+      - { name: body, label: 內文, widget: markdown }
+
+  - name: news
+    label: 消息
+    label_singular: 消息
+    folder: src/content/news
+    create: true
+    slug: '{{fields.slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: 標題 }
+      - { name: slug, label: 網址代稱, hint: '英文小寫與連字號，例如 coach-v2', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用英文小寫、數字與連字號'] }
+      - { name: date, label: 日期, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: description, label: 摘要, hint: '顯示在列表卡片上；不填會自動取內文開頭', widget: text, required: false }
+      - { name: cover, label: 首圖, hint: '不放的話會自動配一張森林小動物的預設圖', widget: image, required: false }
+      - { name: life, label: 相關的生命, widget: relation, collection: lives, value_field: '{{slug}}', display_fields: [name], search_fields: [name], required: false }
+      - { name: draft, label: 草稿（不公開）, widget: boolean, default: false }
+      - { name: body, label: 內文, widget: markdown }
+
+  - name: lives
+    label: 生命
+    label_singular: 生命
+    folder: src/content/lives
+    extension: yaml
+    create: true
+    slug: '{{fields.subdomain}}'
+    summary: '{{emoji}} {{name}}'
+    fields:
+      - { name: name, label: 名稱 }
+      - { name: emoji, label: 圖示 Emoji, default: 🌱 }
+      - { name: tagline, label: 一句話介紹 }
+      - { name: description, label: 詳細介紹, widget: text, required: false }
+      - { name: subdomain, label: 子網域, hint: '填 coach 就會連到 coach.chouna.app（長成樹之後才會出現連結）', required: false }
+      - name: stage
+        label: 成長階段
+        widget: select
+        default: seed
+        options:
+          - { label: 種子（構想中）, value: seed }
+          - { label: 萌芽（開發中）, value: sprout }
+          - { label: 成樹（已上線）, value: tree }
+      - name: element
+        label: 元素
+        widget: select
+        required: false
+        options:
+          - { label: 風, value: wind }
+          - { label: 水, value: water }
+          - { label: 火, value: fire }
+          - { label: 土, value: earth }
+      - { name: order, label: 排序（小的在前）, widget: number, value_type: int, default: 100 }
+
+  - name: settings
+    label: 網站設定
+    files:
+      - name: site
+        label: 基本資料與社群連結
+        file: src/data/site.json
+        fields:
+          - { name: title, label: 網站名稱 }
+          - { name: tagline, label: 標語 }
+          - { name: intro, label: 首頁介紹, widget: text }
+          - name: socials
+            label: 社群連結
+            label_singular: 連結
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: 顯示名稱 }
+              - { name: url, label: 網址 }

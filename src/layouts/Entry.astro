@@ -1,0 +1,39 @@
+---
+// 文章與消息共用的內頁版型
+import Base from './Base.astro';
+import DefaultCover from '../components/DefaultCover.astro';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  seed: string;
+  title: string;
+  date: Date;
+  description?: string;
+  cover?: string;
+  labels?: string[];
+  draft?: boolean;
+  back: { href: string; label: string };
+}
+
+const { seed, title, date, description, cover, labels = [], draft = false, back } = Astro.props;
+---
+
+<Base title={title} description={description} image={cover}>
+  <article>
+    <div class="entry-cover entry-hero">
+      {cover ? <img src={cover} alt="" /> : <DefaultCover seed={seed} />}
+    </div>
+    <header class="post-header">
+      <h1 class="page-title">{title}</h1>
+      <div class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {labels.map((label) => <span class="tag">{label}</span>)}
+        {draft && <span class="draft">草稿</span>}
+      </div>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+  <a class="back" href={back.href}>← {back.label}</a>
+</Base>

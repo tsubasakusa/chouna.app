@@ -1,0 +1,32 @@
+---
+import DefaultCover from './DefaultCover.astro';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  href: string;
+  seed: string; // 決定預設圖是哪一隻小動物
+  title: string;
+  date: Date;
+  description?: string;
+  cover?: string;
+  labels?: string[];
+  draft?: boolean;
+}
+
+const { href, seed, title, date, description, cover, labels = [], draft = false } = Astro.props;
+---
+
+<a class="entry-card" href={href}>
+  <div class="entry-cover">
+    {cover ? <img src={cover} alt="" loading="lazy" decoding="async" /> : <DefaultCover seed={seed} />}
+  </div>
+  <div class="entry-body">
+    <div class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {labels.map((label) => <span class="tag">{label}</span>)}
+      {draft && <span class="draft">草稿</span>}
+    </div>
+    <h3 class="entry-title">{title}</h3>
+    {description && <p class="entry-desc">{description}</p>}
+  </div>
+</a>

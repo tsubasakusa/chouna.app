@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import LifeCard from '../components/LifeCard.astro';
+import { STAGE_LABEL, getLives } from '../lib/content';
+
+const lives = await getLives();
+const stages = (['tree', 'sprout', 'seed'] as const)
+  .map((stage) => ({ stage, lives: lives.filter((life) => life.data.stage === stage) }))
+  .filter((group) => group.lives.length > 0);
+---
+
+<Base title="森林" description="chouna.app 孕育的每一個生命，都住在自己的子網域裡。">
+  <h1 class="page-title">森林</h1>
+  <p class="page-lead">每個生命都從一顆種子開始，發芽，然後長成一棵樹。</p>
+  {
+    stages.map(({ stage, lives }) => (
+      <section class="section">
+        <div class="section-head">
+          <h2>{STAGE_LABEL[stage]}</h2>
+        </div>
+        <ul class="life-grid">
+          {lives.map((life) => (
+            <li>
+              <LifeCard life={life} detailed />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

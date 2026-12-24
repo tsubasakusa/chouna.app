@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ELEMENT_LABEL, STAGE_LABEL, lifeUrl } from '../lib/content';
+
+interface Props {
+  life: CollectionEntry<'lives'>;
+  detailed?: boolean;
+}
+
+const { life, detailed = false } = Astro.props;
+const { name, emoji, tagline, description, stage, element } = life.data;
+const url = lifeUrl(life);
+const Tag = url ? 'a' : 'div';
+---
+
+<Tag class="life-card" data-stage={stage} data-element={element} href={url}>
+  <div class="life-top">
+    <span class="life-emoji" aria-hidden="true">{emoji}</span>
+    <span class="life-marks">
+      {element && <span class="element" title={`元素：${ELEMENT_LABEL[element]}`}>{ELEMENT_LABEL[element]}</span>}
+      <span class="badge" data-stage={stage}>{STAGE_LABEL[stage]}</span>
+    </span>
+  </div>
+  <h3 class="life-name">{name}</h3>
+  <p class="life-tagline">{tagline}</p>
+  {detailed && description && <p class="life-tagline">{description}</p>}
+  {url && <span class="life-host">{new URL(url).host} ↗</span>}
+</Tag>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Grove from '../components/Grove.astro';
+import LifeCard from '../components/LifeCard.astro';
+import EntryGrid from '../components/EntryGrid.astro';
+import site from '../data/site.json';
+import { getLives, getNews, getPosts } from '../lib/content';
+
+const lives = await getLives();
+const posts = (await getPosts()).slice(0, 3);
+const news = (await getNews()).slice(0, 3);
+---
+
+<Base>
+  <section class="hero">
+    <Grove />
+    <h1 class="hero-tagline">{site.tagline}</h1>
+    <p class="hero-intro">{site.intro}</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>森林裡的生命</h2>
+    </div>
+    <ul class="life-grid">
+      {lives.map((life) => <li><LifeCard life={life} /></li>)}
+    </ul>
+  </section>
+
+  {
+    news.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>最新消息</h2>
+          <a href="/news/">全部消息 →</a>
+        </div>
+        <EntryGrid entries={news} emptyText="還沒有消息。" />
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section-head">
+      <h2>最新文章</h2>
+      <a href="/posts/">全部文章 →</a>
+    </div>
+    <EntryGrid entries={posts} emptyText="還沒有文章。" />
+  </section>
+
+  {
+    site.socials.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>在其他地方找到我</h2>
+        </div>
+        <ul class="socials">
+          {(site.socials as { label: string; url: string }[]).map((s) => (
+            <li>
+              <a href={s.url} rel="me noopener" target="_blank">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

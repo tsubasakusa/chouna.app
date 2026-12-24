@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Entry from '../../layouts/Entry.astro';
+import { getPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, tags, cover, draft } = post.data;
+---
+
+<Entry
+  seed={`posts/${post.id}`}
+  title={title}
+  description={description}
+  date={date}
+  cover={cover}
+  labels={tags}
+  draft={draft}
+  back={{ href: '/posts/', label: '回文章列表' }}
+>
+  <Content />
+</Entry>

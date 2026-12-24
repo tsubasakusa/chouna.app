@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EntryCard from './EntryCard.astro';
+import { excerptOf, getLives } from '../lib/content';
+
+type Entry = CollectionEntry<'posts'> | CollectionEntry<'news'>;
+
+interface Props {
+  entries: Entry[];
+  emptyText: string;
+}
+
+const { entries, emptyText } = Astro.props;
+const lifeNames = new Map((await getLives()).map((life) => [life.id, life.data.name]));
+
+function labelsOf(entry: Entry) {
+  if (entry.collection === 'posts') return entry.data.tags;
+  const name = entry.data.life && lifeNames.get(entry.data.life);
+  return name ? [name] : [];
+}
+---
+
+{
+  entries.length === 0 ? (
+    <p class="empty">{emptyText}</p>
+  ) : (
+    <ul class="card-grid">
+      {entries.map((entry) => (
+        <li>
+          <EntryCard
+            href={`/${entry.collection}/${entry.id}/`}
+            seed={`${entry.collection}/${entry.id}`}
+            title={entry.data.title}
+            date={entry.data.date}
+            description={excerptOf(entry)}
+            cover={entry.data.cover}
+            labels={labelsOf(entry)}
+            draft={entry.data.draft}
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
