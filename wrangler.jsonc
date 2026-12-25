@@ -2,6 +2,8 @@
 {
   "name": "chouna-app",
   "compatibility_date": "2026-12-01",
+  // 綁定自訂網域（網域需在同一個 Cloudflare 帳號），部署時自動建立 DNS 紀錄
+  "routes": [{ "pattern": "chouna.app", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
