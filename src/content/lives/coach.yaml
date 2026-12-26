@@ -2,7 +2,7 @@ name: 毒舌教練
 emoji: 🏋️
 tagline: 住在 LINE 群組裡的減肥教練，你說的每一個藉口它都記得。
 description: 拍一張照，它就知道你吃了什麼；沒回報，它會來找你。每晚十點結算，達標的被誇、爆表的被罵。目前內測開放中。
-subdomain: coach
+subdomain: coach-api
 stage: tree
 element: fire
 order: 1
