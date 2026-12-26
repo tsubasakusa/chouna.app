@@ -1,6 +1,6 @@
 name: 猜歌遊戲
 emoji: 🌱
-tagline: 遊戲:猜歌名和原唱、代幣換歌、排年代\。
+tagline: 遊戲:猜歌名和原唱、代幣換歌、排年代。
 description: '- 遊戲:猜歌名和原唱、代幣換歌、排年代(同年放前後都算對)、滿十張獲勝。答對放煙火,答錯噴乾冰。'
 subdomain: musiz-quiz
 stage: tree
