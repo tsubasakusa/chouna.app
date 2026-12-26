@@ -84,10 +84,127 @@ const CREATURE_SVG = {
   <circle cx="207" cy="156" r="3.2" fill="#22301f" />
   <path d="M196 164 Q200 168 204 164" fill="none" stroke="#22301f" stroke-width="1.6" stroke-linecap="round" />
 </g>`,
+  bear: `
+<g>
+  <circle cx="178" cy="102" r="10" fill="#2b2a2e" />
+  <circle cx="222" cy="102" r="10" fill="#2b2a2e" />
+  <circle cx="178" cy="103" r="4.5" fill="#55515a" />
+  <circle cx="222" cy="103" r="4.5" fill="#55515a" />
+  <ellipse cx="200" cy="160" rx="33" ry="25" fill="#2b2a2e" />
+  <path d="M180 146 Q200 176 220 146 Q200 160 180 146 Z" fill="#f3ecd8" />
+  <ellipse cx="185" cy="182" rx="9" ry="5" fill="#1b1a1e" />
+  <ellipse cx="215" cy="182" rx="9" ry="5" fill="#1b1a1e" />
+  <circle cx="200" cy="124" r="27" fill="#2b2a2e" />
+  <ellipse cx="200" cy="134" rx="12.5" ry="9.5" fill="#b89a78" />
+  <ellipse cx="200" cy="129.5" rx="4.6" ry="3.2" fill="#121214" />
+  <path d="M196 137 Q200 141 204 137" fill="none" stroke="#121214" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="188" cy="119" r="3.4" fill="#f6f1e4" />
+  <circle cx="212" cy="119" r="3.4" fill="#f6f1e4" />
+  <circle cx="188.4" cy="119.4" r="2" fill="#121214" />
+  <circle cx="211.6" cy="119.4" r="2" fill="#121214" />
+</g>`,
+  magpie: `
+<g>
+  <path d="M178 150 L106 180 L112 190 L184 164 Z" fill="#2a55a3" />
+  <path d="M106 180 L112 190 L124 185.5 L118 175 Z" fill="#f6f1e4" />
+  <path d="M136 167.5 L141 177 L150 173.5 L145 164 Z" fill="#f6f1e4" />
+  <path d="M192 166 L190 181 M204 166 L206 181" fill="none" stroke="#d8432e" stroke-width="2.6" stroke-linecap="round" />
+  <ellipse cx="198" cy="150" rx="27" ry="18" fill="#3566bd" transform="rotate(-14 198 150)" />
+  <ellipse cx="191" cy="151" rx="19" ry="10" fill="#274f9b" transform="rotate(-14 191 151)" />
+  <circle cx="223" cy="130" r="15" fill="#1b1d26" />
+  <path d="M235 126 L251 132 L235 137 Z" fill="#d8432e" />
+  <circle cx="227" cy="127" r="3.6" fill="#f2c94c" />
+  <circle cx="227.4" cy="127" r="1.7" fill="#121214" />
+</g>`,
+  macaque: `
+<g>
+  <ellipse cx="231" cy="172" rx="10" ry="4.5" fill="#7a6b5c" transform="rotate(-28 231 172)" />
+  <ellipse cx="200" cy="160" rx="28" ry="24" fill="#8b7b6b" />
+  <ellipse cx="200" cy="166" rx="16" ry="14" fill="#cdbfab" />
+  <ellipse cx="187" cy="182" rx="8" ry="4.5" fill="#6f6052" />
+  <ellipse cx="213" cy="182" rx="8" ry="4.5" fill="#6f6052" />
+  <circle cx="174" cy="122" r="8" fill="#d9a892" />
+  <circle cx="226" cy="122" r="8" fill="#d9a892" />
+  <circle cx="200" cy="123" r="25" fill="#8b7b6b" />
+  <path d="M200 112 Q186 104 182 120 Q180 140 200 144 Q220 140 218 120 Q214 104 200 112 Z" fill="#e6bca6" />
+  <circle cx="192" cy="122" r="2.9" fill="#22201d" />
+  <circle cx="208" cy="122" r="2.9" fill="#22201d" />
+  <ellipse cx="200" cy="130" rx="2.6" ry="1.8" fill="#9a6f5e" />
+  <path d="M194 135 Q200 140 206 135" fill="none" stroke="#22201d" stroke-width="1.4" stroke-linecap="round" />
+</g>`,
+  deer: `
+<g>
+  <path d="M193 106 L187 84 M189.5 96 L180 90 M207 106 L213 84 M210.5 96 L220 90" fill="none" stroke="#8a6a48" stroke-width="3.2" stroke-linecap="round" />
+  <rect x="186" y="172" width="7" height="12" rx="2.5" fill="#8a5a2e" />
+  <rect x="207" y="172" width="7" height="12" rx="2.5" fill="#8a5a2e" />
+  <ellipse cx="200" cy="160" rx="27" ry="21" fill="#c98a4b" />
+  <circle cx="185" cy="155" r="3" fill="#f6ead2" />
+  <circle cx="200" cy="150" r="3" fill="#f6ead2" />
+  <circle cx="215" cy="156" r="3" fill="#f6ead2" />
+  <circle cx="192" cy="167" r="2.6" fill="#f6ead2" />
+  <circle cx="209" cy="168" r="2.6" fill="#f6ead2" />
+  <ellipse cx="178" cy="113" rx="11" ry="5.5" fill="#c98a4b" transform="rotate(-24 178 113)" />
+  <ellipse cx="222" cy="113" rx="11" ry="5.5" fill="#c98a4b" transform="rotate(24 222 113)" />
+  <ellipse cx="179" cy="113.5" rx="6" ry="2.6" fill="#f0d2b0" transform="rotate(-24 179 113.5)" />
+  <ellipse cx="221" cy="113.5" rx="6" ry="2.6" fill="#f0d2b0" transform="rotate(24 221 113.5)" />
+  <ellipse cx="200" cy="123" rx="17" ry="19" fill="#c98a4b" />
+  <ellipse cx="200" cy="134" rx="9" ry="6.5" fill="#f3e3c8" />
+  <ellipse cx="200" cy="131.5" rx="3.4" ry="2.5" fill="#22201d" />
+  <circle cx="191" cy="120" r="3.1" fill="#22201d" />
+  <circle cx="209" cy="120" r="3.1" fill="#22201d" />
+</g>`,
+  frog: `
+<g>
+  <ellipse cx="170" cy="172" rx="10" ry="7" fill="#d8552e" />
+  <ellipse cx="230" cy="172" rx="10" ry="7" fill="#d8552e" />
+  <ellipse cx="200" cy="160" rx="33" ry="22" fill="#5fae4a" />
+  <ellipse cx="200" cy="169" rx="21" ry="12" fill="#f3f0dc" />
+  <ellipse cx="176" cy="181" rx="10" ry="4.5" fill="#4f9a3d" />
+  <ellipse cx="224" cy="181" rx="10" ry="4.5" fill="#4f9a3d" />
+  <circle cx="184" cy="139" r="11.5" fill="#5fae4a" />
+  <circle cx="216" cy="139" r="11.5" fill="#5fae4a" />
+  <circle cx="184" cy="138" r="7.2" fill="#e8842c" />
+  <circle cx="216" cy="138" r="7.2" fill="#e8842c" />
+  <ellipse cx="184" cy="138" rx="4.6" ry="2.1" fill="#16130f" />
+  <ellipse cx="216" cy="138" rx="4.6" ry="2.1" fill="#16130f" />
+  <path d="M185 155 Q200 163 215 155" fill="none" stroke="#2f6b2a" stroke-width="1.8" stroke-linecap="round" />
+</g>`,
+  pangolin: `
+<g>
+  <path d="M166 150 Q126 160 114 181 Q150 184 172 172 Z" fill="#a07a4f" />
+  <ellipse cx="183" cy="181" rx="9" ry="4.5" fill="#7a5a36" />
+  <ellipse cx="216" cy="181" rx="9" ry="4.5" fill="#7a5a36" />
+  <ellipse cx="198" cy="158" rx="38" ry="23" fill="#a07a4f" />
+  <g fill="#b98f5e" stroke="#7a5a36" stroke-width="1.2">
+    <circle cx="172" cy="150" r="8" /><circle cx="187" cy="145" r="8" /><circle cx="202" cy="143" r="8" /><circle cx="217" cy="146" r="8" />
+    <circle cx="165" cy="162" r="8" /><circle cx="180" cy="159" r="8" /><circle cx="195" cy="157" r="8" /><circle cx="210" cy="158" r="8" /><circle cx="224" cy="160" r="8" />
+    <circle cx="143" cy="168" r="6" /><circle cx="154" cy="163" r="6.5" />
+  </g>
+  <path d="M224 148 Q252 154 264 170 Q246 177 226 172 Z" fill="#cfae84" />
+  <circle cx="243" cy="162" r="2.5" fill="#22201d" />
+  <circle cx="262" cy="169.5" r="2" fill="#22201d" />
+</g>`,
 } as const;
 
-type Creature = keyof typeof CREATURE_SVG;
-const CREATURES = Object.keys(CREATURE_SVG) as Creature[];
+export type Creature = keyof typeof CREATURE_SVG;
+const CREATURES = Object.keys(CREATURE_SVG) as [Creature, ...Creature[]];
+export const CREATURE_IDS = CREATURES;
+
+/** 後台選單上顯示的名稱 */
+export const CREATURE_LABEL: Record<Creature, string> = {
+  tanuki: '貉',
+  sprite: '小精靈',
+  owl: '貓頭鷹',
+  fox: '狐狸',
+  rabbit: '兔子',
+  mushroom: '蘑菇',
+  bear: '台灣黑熊',
+  magpie: '台灣藍鵲',
+  macaque: '台灣獼猴',
+  deer: '梅花鹿',
+  frog: '莫氏樹蛙',
+  pangolin: '穿山甲',
+};
 const TONES = ['leaf', 'water', 'dusk'] as const;
 type Tone = (typeof TONES)[number];
 
@@ -96,10 +213,13 @@ export interface Cover {
   tone: Tone;
 }
 
-/** 同一個 seed（例如 posts/hello-chouna）永遠對到同一隻動物與同一種天色 */
-export function pickCover(seed: string): Cover {
+/** 同一個 seed（例如 posts/hello-chouna）永遠對到同一隻動物與同一種天色；有指定動物就用指定的 */
+export function pickCover(seed: string, creature?: Creature): Cover {
   const hash = [...seed].reduce((sum, char) => (sum * 31 + char.codePointAt(0)!) >>> 0, 7);
-  return { creature: CREATURES[hash % CREATURES.length], tone: TONES[Math.floor(hash / CREATURES.length) % TONES.length] };
+  return {
+    creature: creature ?? CREATURES[hash % CREATURES.length],
+    tone: TONES[Math.floor(hash / CREATURES.length) % TONES.length],
+  };
 }
 
 interface Palette {

@@ -1,6 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CREATURE_IDS } from './lib/cover';
+
+// 沒放首圖時要用哪一隻動物當預設圖；不填就自動挑
+const creature = z.enum(CREATURE_IDS).optional();
 
 // 文章：長篇內容
 const posts = defineCollection({
@@ -11,6 +15,7 @@ const posts = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
+    creature,
     draft: z.boolean().default(false),
   }),
 });
@@ -23,6 +28,7 @@ const news = defineCollection({
     description: z.string().optional(),
     date: z.coerce.date(),
     cover: z.string().optional(),
+    creature,
     life: z.string().optional(), // 對應 lives 的檔名，例如 coach
     draft: z.boolean().default(false),
   }),

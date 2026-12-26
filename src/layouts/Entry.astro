@@ -4,6 +4,7 @@ import Base from './Base.astro';
 import DefaultCover from '../components/DefaultCover.astro';
 import site from '../data/site.json';
 import { formatDate } from '../lib/content';
+import type { Creature } from '../lib/cover';
 
 interface Props {
   seed: string;
@@ -12,13 +13,14 @@ interface Props {
   date: Date;
   description: string;
   cover?: string;
+  creature?: Creature;
   shareImage: string;
   labels?: { text: string; href?: string }[];
   draft?: boolean;
   back: { href: string; label: string };
 }
 
-const { seed, schemaType, title, date, description, cover, shareImage, labels = [], draft = false, back } = Astro.props;
+const { seed, schemaType, title, date, description, cover, creature, shareImage, labels = [], draft = false, back } = Astro.props;
 
 const organization = { '@type': 'Organization', name: site.title, url: Astro.site };
 const jsonLd = {
@@ -37,7 +39,7 @@ const jsonLd = {
 <Base title={title} description={description} image={shareImage} publishedAt={date} jsonLd={jsonLd}>
   <article>
     <div class="entry-cover entry-hero">
-      {cover ? <img src={cover} alt="" /> : <DefaultCover seed={seed} />}
+      {cover ? <img src={cover} alt="" /> : <DefaultCover seed={seed} creature={creature} />}
     </div>
     <header class="post-header">
       <h1 class="page-title">{title}</h1>

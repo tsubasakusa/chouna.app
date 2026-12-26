@@ -3,6 +3,7 @@ title: 種下第一棵樹
 description: chouna.app 主站開張。之後長出來的每一個生命、文章與消息，都會集中在這裡。
 date: 2026-12-24
 tags: [公告]
+creature: tanuki
 ---
 
 這是 chouna.app 的第一篇文章。

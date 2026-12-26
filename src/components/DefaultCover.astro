@@ -1,12 +1,13 @@
 ---
 // 沒有首圖時的預設圖，圖的內容定義在 src/lib/cover.ts
-import { pickCover, themedScene } from '../lib/cover';
+import { pickCover, themedScene, type Creature } from '../lib/cover';
 
 interface Props {
   seed: string;
+  creature?: Creature;
 }
 
-const cover = pickCover(Astro.props.seed);
+const cover = pickCover(Astro.props.seed, Astro.props.creature);
 ---
 
 <svg class="default-cover" data-tone={cover.tone} viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

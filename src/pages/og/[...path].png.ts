@@ -15,7 +15,7 @@ export async function getStaticPaths() {
     { params: { path: 'default' }, props: { cover: SITE_COVER } },
     ...entries.map((entry) => {
       const seed = `${entry.collection}/${entry.id}`;
-      return { params: { path: seed }, props: { cover: pickCover(seed) } };
+      return { params: { path: seed }, props: { cover: pickCover(seed, entry.data.creature) } };
     }),
   ];
 }

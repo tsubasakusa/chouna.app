@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, date, tags, cover, draft } = post.data;
+const { title, date, tags, cover, creature, draft } = post.data;
 ---
 
 <Entry
@@ -19,6 +19,7 @@ const { title, date, tags, cover, draft } = post.data;
   description={excerptOf(post)}
   date={date}
   cover={cover}
+  creature={creature}
   shareImage={shareImageOf(post)}
   labels={tags.map((tag) => ({ text: tag, href: tagUrl(tag) }))}
   draft={draft}

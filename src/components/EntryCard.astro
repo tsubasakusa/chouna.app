@@ -1,6 +1,7 @@
 ---
 import DefaultCover from './DefaultCover.astro';
 import { formatDate } from '../lib/content';
+import type { Creature } from '../lib/cover';
 
 interface Props {
   href: string;
@@ -9,16 +10,17 @@ interface Props {
   date: Date;
   description?: string;
   cover?: string;
+  creature?: Creature;
   labels?: string[];
   draft?: boolean;
 }
 
-const { href, seed, title, date, description, cover, labels = [], draft = false } = Astro.props;
+const { href, seed, title, date, description, cover, creature, labels = [], draft = false } = Astro.props;
 ---
 
 <a class="entry-card" href={href}>
   <div class="entry-cover">
-    {cover ? <img src={cover} alt="" loading="lazy" decoding="async" /> : <DefaultCover seed={seed} />}
+    {cover ? <img src={cover} alt="" loading="lazy" decoding="async" /> : <DefaultCover seed={seed} creature={creature} />}
   </div>
   <div class="entry-body">
     <div class="meta">

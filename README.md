@@ -25,7 +25,7 @@ npx astro check  # 型別檢查
 | 網站設定、社群連結 | `src/data/site.json` | |
 | 上傳的圖片 | `public/uploads/` | |
 
-文章與消息都以卡片呈現，`cover` 是首圖；沒放首圖時會依網址固定配一張森林小動物／小精靈的預設圖（貉、小精靈、貓頭鷹、狐狸、兔子、蘑菇）（`src/components/DefaultCover.astro`）。
+文章與消息都以卡片呈現，`cover` 是首圖；沒放首圖時會依網址固定配一張森林小動物／小精靈的預設圖，也可以用 `creature` 欄位指定（貉、小精靈、貓頭鷹、狐狸、兔子、蘑菇，以及台灣黑熊、台灣藍鵲、台灣獼猴、梅花鹿、莫氏樹蛙、穿山甲）（`src/components/DefaultCover.astro`）。
 
 `draft: true` 的文章與消息只在 `npm run dev` 看得到，不會被 build 出去。
 

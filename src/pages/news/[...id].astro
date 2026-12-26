@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
-const { title, date, cover, draft } = item.data;
+const { title, date, cover, creature, draft } = item.data;
 const life = (await getLives()).find((entry) => entry.id === item.data.life);
 ---
 
@@ -20,6 +20,7 @@ const life = (await getLives()).find((entry) => entry.id === item.data.life);
   description={excerptOf(item)}
   date={date}
   cover={cover}
+  creature={creature}
   shareImage={shareImageOf(item)}
   labels={life ? [{ text: life.data.name }] : []}
   draft={draft}

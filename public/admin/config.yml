@@ -24,6 +24,24 @@ collections:
       - { name: date, label: 日期, widget: datetime, time_format: false, format: YYYY-MM-DD }
       - { name: tags, label: 標籤, widget: list, required: false }
       - { name: cover, label: 首圖, hint: '不放的話會自動配一張森林小動物的預設圖', widget: image, required: false }
+      - name: creature
+        label: 預設圖的動物
+        hint: 沒放首圖時顯示哪一隻；不選就自動挑一隻
+        widget: select
+        required: false
+        options:
+          - { label: 貉, value: tanuki }
+          - { label: 小精靈, value: sprite }
+          - { label: 貓頭鷹, value: owl }
+          - { label: 狐狸, value: fox }
+          - { label: 兔子, value: rabbit }
+          - { label: 蘑菇, value: mushroom }
+          - { label: 台灣黑熊, value: bear }
+          - { label: 台灣藍鵲, value: magpie }
+          - { label: 台灣獼猴, value: macaque }
+          - { label: 梅花鹿, value: deer }
+          - { label: 莫氏樹蛙, value: frog }
+          - { label: 穿山甲, value: pangolin }
       - { name: draft, label: 草稿（不公開）, widget: boolean, default: false }
       - { name: body, label: 內文, widget: markdown }
 
@@ -40,6 +58,24 @@ collections:
       - { name: date, label: 日期, widget: datetime, time_format: false, format: YYYY-MM-DD }
       - { name: description, label: 摘要, hint: '顯示在列表卡片上；不填會自動取內文開頭', widget: text, required: false }
       - { name: cover, label: 首圖, hint: '不放的話會自動配一張森林小動物的預設圖', widget: image, required: false }
+      - name: creature
+        label: 預設圖的動物
+        hint: 沒放首圖時顯示哪一隻；不選就自動挑一隻
+        widget: select
+        required: false
+        options:
+          - { label: 貉, value: tanuki }
+          - { label: 小精靈, value: sprite }
+          - { label: 貓頭鷹, value: owl }
+          - { label: 狐狸, value: fox }
+          - { label: 兔子, value: rabbit }
+          - { label: 蘑菇, value: mushroom }
+          - { label: 台灣黑熊, value: bear }
+          - { label: 台灣藍鵲, value: magpie }
+          - { label: 台灣獼猴, value: macaque }
+          - { label: 梅花鹿, value: deer }
+          - { label: 莫氏樹蛙, value: frog }
+          - { label: 穿山甲, value: pangolin }
       - { name: life, label: 相關的生命, widget: relation, collection: lives, value_field: '{{slug}}', display_fields: [name], search_fields: [name], required: false }
       - { name: draft, label: 草稿（不公開）, widget: boolean, default: false }
       - { name: body, label: 內文, widget: markdown }
